@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>余烬灯塔 · EMBERLIGHT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+
+<div id="ui">
+  <header id="hud" class="hidden">
+    <div class="wordmark">余烬灯塔<span>EMBERLIGHT</span></div>
+    <div class="objective">
+      <div class="objective-label" id="objectiveLabel">找到三枚余烬</div>
+      <div class="pips" id="pips">
+        <div class="pip" data-ember="tide"><i></i></div>
+        <div class="pip" data-ember="wood"><i></i></div>
+        <div class="pip" data-ember="stone"><i></i></div>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="pauseBtn" class="icon-btn" title="暂停 (Esc)" aria-label="暂停">Ⅱ</button>
+      <button id="muteBtn" class="icon-btn" title="声音开关 (M)" aria-label="声音开关">♪</button>
+    </div>
+  </header>
+
+  <div id="subtitle" class="hidden"><p></p></div>
+
+  <div id="prompt" class="hidden"><span class="key">E</span><span id="promptText"></span></div>
+
+  <div id="hint" class="hidden">
+    <span><b>WASD</b> 行走</span><span><b>拖动</b> 环顾</span><span><b>E</b> 互动</span><span><b>Esc</b> 暂停</span>
+  </div>
+
+  <div id="titleScreen" class="overlay">
+    <div class="title-inner">
+      <div class="eyebrow">一 段 很 短 的 旅 程</div>
+      <h1>余烬灯塔</h1>
+      <div class="en">E M B E R L I G H T</div>
+      <p class="tagline">潮水带走了最后一点光。<br>你醒来时，岛上只剩风、雾，<br>和一枚不肯熄灭的余烬。</p>
+      <button id="startBtn" class="primary">醒 来<span class="arrow">→</span></button>
+      <div class="controls">WASD / 方向键 行走　·　拖动鼠标 环顾　·　E 互动　·　Esc 暂停</div>
+    </div>
+    <div class="footer"><span>约 5–10 分钟</span><span>建议戴上耳机</span><span>所有画面由代码生成</span></div>
+  </div>
+
+  <div id="pauseScreen" class="overlay hidden">
+    <div class="pause-inner">
+      <div class="eyebrow">暂 停</div>
+      <h2>雾还在等。</h2>
+      <p>你收集了 <b id="pauseEmbers">0</b> / 3 枚余烬。</p>
+      <button id="resumeBtn" class="primary">继续行走<span class="arrow">→</span></button>
+      <button id="restartBtn" class="ghost">从海边重新开始</button>
+    </div>
+  </div>
+
+  <div id="endingScreen" class="overlay hidden">
+    <div class="ending-inner">
+      <div class="eyebrow">灯 亮 了</div>
+      <h2>天亮时，海面重新有了方向。</h2>
+      <p class="epilogue">你把最后一枚余烬留在门口，<br>给下一个在雾里醒来的人。</p>
+      <div class="stats">
+        <div><span>旅程</span><b id="statTime">00:00</b></div>
+        <div><span>余烬</span><b>3 / 3</b></div>
+        <div><span>石碑</span><b id="statStones">0 / 3</b></div>
+      </div>
+      <button id="againBtn" class="primary">再走一次<span class="arrow">↻</span></button>
+      <div class="credits">EMBERLIGHT · 一个用色块和代码做成的梦</div>
+    </div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <div id="stick"><div id="knob"></div></div>
+    <button id="touchE">E</button>
+  </div>
+
+  <div id="toast"></div>
+  <div id="fade"></div>
+  <div id="error"></div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
